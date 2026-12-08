@@ -5,6 +5,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,10 +32,40 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
         notifyDataSetChanged();
     }
 
+    // Houni ViewHolder bach n7afdhou 3la les vues w n3awdou nista3mlou convertView بلا inflation zayda
+    private static class ViewHolder {
+        ImageView imgSpecialite;
+        TextView txtNom;
+        TextView txtSpecialite;
+        TextView txtTarif;
+        View viewDisponibilite;
+    }
+
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-        // Houni nbadlou el affichage fi etape 04
-        return super.getView(position, convertView, parent);
+        ViewHolder holder;
+
+        // Houni n3mlou inflation ken ki convertView ykoun null w nista3mlouh ki ykoun mawjoud
+        if (convertView == null) {
+            convertView = inflater.inflate(R.layout.item_expert, parent, false);
+            holder = new ViewHolder();
+            holder.imgSpecialite = convertView.findViewById(R.id.imgSpecialite);
+            holder.txtNom = convertView.findViewById(R.id.txtNom);
+            holder.txtSpecialite = convertView.findViewById(R.id.txtSpecialite);
+            holder.txtTarif = convertView.findViewById(R.id.txtTarif);
+            holder.viewDisponibilite = convertView.findViewById(R.id.viewDisponibilite);
+            convertView.setTag(holder);
+        } else {
+            holder = (ViewHolder) convertView.getTag();
+        }
+
+        // Houni njibou el expert mta3 position hedhi w n3amrou les donnees fi etapes jeya
+        Expert expert = getItem(position);
+        if (expert != null) {
+            // L'affichage (profil, tarif, disponibilite w styles) yji fi etapes 05..08
+        }
+
+        return convertView;
     }
 }
