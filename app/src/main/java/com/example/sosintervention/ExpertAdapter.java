@@ -1,6 +1,7 @@
 package com.example.sosintervention;
 
 import android.content.Context;
+import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -60,10 +61,23 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             holder = (ViewHolder) convertView.getTag();
         }
 
-        // Houni njibou el expert mta3 position hedhi w n3amrou les donnees fi etapes jeya
+        // Houni njibou el expert mta3 position hedhi w n3amrou les donnees
         Expert expert = getItem(position);
         if (expert != null) {
-            // L'affichage (profil, tarif, disponibilite w styles) yji fi etapes 05..08
+            // 05 - Naffichiw l'icone mta3 specialite (b fallback ken resId == 0)
+            int iconeResId = expert.getIconeResId();
+            if (iconeResId != 0) {
+                holder.imgSpecialite.setImageResource(iconeResId);
+            } else {
+                holder.imgSpecialite.setImageResource(R.drawable.ic_plombier);
+            }
+
+            // 05 - Naffichiw el nom bel gras w el specialite
+            holder.txtNom.setText(expert.getNom());
+            holder.txtNom.setTypeface(null, Typeface.BOLD);
+            holder.txtSpecialite.setText(expert.getSpecialite());
+
+            // L'affichage mta3 tarif, disponibilite w styles conditionnels yji fi etapes 06..09
         }
 
         return convertView;
