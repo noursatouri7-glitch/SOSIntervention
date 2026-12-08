@@ -1,17 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Houni titre temporaire bech nthabtou elli el page tekhdem -->
-    <TextView
-        android:id="@+id/tvTitreTemp"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Fiche d'intervention"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
 
-</LinearLayout>
+        <!-- Houni n3ardhou el rang mte3 l'expert fel liste -->
+        <TextView
+            android:id="@+id/tvRang"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Intervenant n°0 sur 0"
+            android:textSize="14sp"
+            android:textStyle="italic"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Houni el taswira wala l'icône mte3 el spécialité -->
+        <ImageView
+            android:id="@+id/ivIconeExpert"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:src="@mipmap/ic_launcher"
+            android:contentDescription="Icône expert"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Houni isem l'expert bel kbir -->
+        <TextView
+            android:id="@+id/tvNomExpert"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nom Expert"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Houni el spécialité mte3ou -->
+        <TextView
+            android:id="@+id/tvSpecialite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Spécialité"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Houni el tarif bel dinar tounsi -->
+        <TextView
+            android:id="@+id/tvTarif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0.0 DT/h"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Houni nbaynou kenou disponible wala le -->
+        <TextView
+            android:id="@+id/tvDisponibilite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Statut"
+            android:textSize="16sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Houni el coordonnées de contact (numéro, email, GPS) -->
+        <TextView
+            android:id="@+id/tvTelephone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Téléphone : "
+            android:textSize="15sp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email : "
+            android:textSize="15sp"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvCoordonnees"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Position GPS : "
+            android:textSize="15sp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Houni el 3 boutons mte3 les actions rapides -->
+        <Button
+            android:id="@+id/btnAppeler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Appeler"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnLocaliser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Localiser"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnDevis"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Demander un devis" />
+
+    </LinearLayout>
+</ScrollView>
