@@ -163,6 +163,17 @@ public class DetailActivity extends AppCompatActivity {
                 }
             }
         });
+        // 5. Clic 3la email : ycopi l'adresse email automatiquement fel presse-papiers
+        tvEmail.setOnClickListener(v -> {
+            if (emailExpert != null && !emailExpert.isEmpty()) {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                ClipData clip = ClipData.newPlainText("Email Expert", emailExpert);
+                if (clipboard != null) {
+                    clipboard.setPrimaryClip(clip);
+                    Toast.makeText(this, "Email copié : " + emailExpert, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
     // Houni ki el utilisateur yenzel 3la flèche Retour fel barre d'action
