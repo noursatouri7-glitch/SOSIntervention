@@ -7,6 +7,8 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.core.content.ContextCompat;
+import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -79,8 +81,14 @@ public class DetailActivity extends AppCompatActivity {
             ivIconeExpert.setImageResource(iconeResId);
             tvNomExpert.setText(nomExpert != null ? nomExpert : "Expert inconnu");
             tvSpecialite.setText(specialiteExpert != null ? specialiteExpert : "Non précisée");
-            tvTarif.setText(tarif + " DT/h");
-            tvDisponibilite.setText(estDispo ? "Disponible immédiatement" : "Indisponible actuellement");
+            tvTarif.setText(String.format(Locale.FRANCE, "%.2f DT/h", tarif));
+            if (estDispo) {
+                tvDisponibilite.setText(R.string.statut_disponible);
+                tvDisponibilite.setTextColor(ContextCompat.getColor(this, R.color.statut_disponible_vert));
+            } else {
+                tvDisponibilite.setText(R.string.statut_indisponible);
+                tvDisponibilite.setTextColor(ContextCompat.getColor(this, R.color.statut_indisponible_rouge));
+            }
             tvTelephone.setText("Téléphone : " + (telephoneExpert != null ? telephoneExpert : "Non renseigné"));
             tvEmail.setText("Email : " + (emailExpert != null ? emailExpert : "Non renseigné"));
             tvCoordonnees.setText("Position GPS : " + latitudeExpert + ", " + longitudeExpert);
