@@ -1,7 +1,9 @@
 package com.example.sosintervention;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -85,7 +87,15 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
                     : String.format(Locale.getDefault(), "%.2f DT/h", tarif);
             holder.txtTarif.setText(tarifFormate);
 
-
+            // pastille disponibilite: vert ken dispo, rouge sinon
+            GradientDrawable pastille = new GradientDrawable();
+            pastille.setShape(GradientDrawable.OVAL);
+            if (expert.isDisponible()) {
+                pastille.setColor(Color.parseColor("#2E7D32"));
+            } else {
+                pastille.setColor(Color.parseColor("#C62828"));
+            }
+            holder.viewDisponibilite.setBackground(pastille);
         }
 
         return convertView;
