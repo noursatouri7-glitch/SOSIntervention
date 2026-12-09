@@ -1,4 +1,5 @@
 package com.example.sosintervention;
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.CheckBox;
 import android.widget.ListView;
@@ -63,6 +64,32 @@ public class MainActivity extends AppCompatActivity {
             // N7addthou el affichage bla ma na3mlou adapter jdid
             adapter.updateExperts(listeFiltree);
 
+
+        });
+        // Nchoufou 3la anehi expert cliqua el utilisateur
+        listeViewExperts.setOnItemClickListener((parent, view, position, id) -> {
+            // Njibou el expert elli cliqua 3lih el utilisateur
+            Expert expert = listeAffichee.get(position);
+
+             // N7adhrou Intent explicite bech n7ellou DetailActivity
+            Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+            // Nba3thou les informations mta3 el expert
+            intent.putExtra(DetailActivity.GJ_EXPERT_NOM, expert.getNom());
+            intent.putExtra(DetailActivity.GJ_EXPERT_SPECIALITE, expert.getSpecialite());
+            intent.putExtra(DetailActivity.GJ_EXPERT_TARIF, expert.getTarifHoraire());
+            intent.putExtra(DetailActivity.GJ_EXPERT_TELEPHONE, expert.getTelephone());
+            intent.putExtra(DetailActivity.GJ_EXPERT_EMAIL, expert.getEmail());
+            // Nba3thou les coordonnees GPS
+            intent.putExtra(DetailActivity.GJ_EXPERT_LATITUDE, expert.getLatitude());
+            intent.putExtra(DetailActivity.GJ_EXPERT_LONGITUDE, expert.getLongitude());
+            // Nba3thou disponibilite w icone
+            intent.putExtra(DetailActivity.GJ_EXPERT_DISPONIBLE, expert.isDisponible());
+            intent.putExtra(DetailActivity.GJ_EXPERT_ICONE, expert.getIconeResId());
+            // Nba3thou rang el expert w nombre total affiche
+            intent.putExtra(DetailActivity.GJ_EXPERT_POSITION, position + 1);
+            intent.putExtra(DetailActivity.GJ_EXPERT_TOTAL, listeAffichee.size());
+            // N7ellou la fiche detail
+            startActivity(intent);
         });
 
     }
