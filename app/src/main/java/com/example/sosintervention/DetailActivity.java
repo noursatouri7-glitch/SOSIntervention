@@ -141,7 +141,7 @@ public class DetailActivity extends AppCompatActivity {
                 intentEmail.setData(Uri.parse("mailto:"));
                 intentEmail.putExtra(Intent.EXTRA_EMAIL, new String[]{emailExpert});
                 intentEmail.putExtra(Intent.EXTRA_SUBJECT, "Demande de devis - Intervention " + (specialiteExpert != null ? specialiteExpert : ""));
-                intentEmail.putExtra(Intent.EXTRA_TEXT, "Bonjour " + (nomExpert != null ? nomExpert : "") + ",\n\nJe souhaite obtenir un devis pour une intervention urgente.\n\nCordialement.");
+                intentEmail.putExtra(Intent.EXTRA_TEXT, "Bonjour " + (nomExpert != null ? nomExpert : "") + ",\n\nJe souhaite obtenir un devis pour une intervention urgente en " + (specialiteExpert != null ? specialiteExpert : "") + ".\n\nCordialement,\nGhofrane Jelassi");
                 if (intentEmail.resolveActivity(getPackageManager()) != null) {
                     startActivity(intentEmail);
                 } else {
