@@ -23,6 +23,9 @@ public class MainActivity extends AppCompatActivity {
     // Liste ta3 les experts ba3d l filtre
     private ArrayList<Expert> listeAffichee;
 
+    // Adapter bech norbtou les experts bel ListView
+    private ExpertAdapter adapter;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -41,5 +44,10 @@ public class MainActivity extends AppCompatActivity {
         listeExperts = ExpertData.getExperts();
         // Na3mlou copie mel liste originale bech nesta3mlouha fel filtre
         listeAffichee = new ArrayList<>(listeExperts);
+        // N7adhrou adapter mta3 les experts
+        adapter = new ExpertAdapter(this, listeAffichee);
+        // Norbtou el adapter bel ListView
+        listeViewExperts.setAdapter(adapter);
+
     }
 }
