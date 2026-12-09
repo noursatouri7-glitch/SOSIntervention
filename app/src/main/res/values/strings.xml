@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">SOSIntervention</string>
+
+    <string name="titre">SOS Intervention</string>
+    <string name="soustitre">Votre annuaire de professionnels</string>
+    <string name="filtre">Afficher uniquement les disponibles</string>
 </resources>
