@@ -96,6 +96,13 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
                 pastille.setColor(Color.parseColor("#C62828"));
             }
             holder.viewDisponibilite.setBackground(pastille);
+
+            //  fond conditionnel: gris clair ken indisponible et tarif > 50
+            if (!expert.isDisponible() && tarif > 50.0) {
+                convertView.setBackgroundColor(Color.parseColor("#E0E0E0"));
+            } else {
+                convertView.setBackgroundColor(Color.TRANSPARENT);
+            }
         }
 
         return convertView;
