@@ -48,6 +48,22 @@ public class MainActivity extends AppCompatActivity {
         adapter = new ExpertAdapter(this, listeAffichee);
         // Norbtou el adapter bel ListView
         listeViewExperts.setAdapter(adapter);
+        // nchoufou ken el utilisateur coche wala decoche el CheckBox
+        checkDisponible.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            // Na3mlou liste jdida bech n7ottou feha les experts filtres
+            ArrayList<Expert> listeFiltree = new ArrayList<>();
+
+            // Ndourou 3al les experts lkol
+            for (Expert expert : listeExperts) {
+                if (!isChecked || expert.isDisponible()) {
+                    listeFiltree.add(expert);
+                }
+            }
+
+            // N7addthou el affichage bla ma na3mlou adapter jdid
+            adapter.updateExperts(listeFiltree);
+
+        });
 
     }
 }
