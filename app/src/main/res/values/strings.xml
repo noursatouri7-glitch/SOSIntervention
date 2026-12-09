@@ -1,3 +1,6 @@
-<resources>
-    <string name="app_name">SOSIntervention</string>
-</resources>
+<string name="titre_fiche_detail">Détails de l\'intervenant</string>
+<string name="btn_appeler">Appeler</string>
+<string name="btn_localiser">Localiser sur la carte</string>
+<string name="btn_devis">Demander un devis</string>
+<string name="statut_disponible">Disponible immédiatement</string>
+<string name="statut_indisponible">Indisponible actuellement</string>
