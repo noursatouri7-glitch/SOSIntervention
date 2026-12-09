@@ -1,5 +1,7 @@
 package com.example.sosintervention;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -7,10 +9,11 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.core.content.ContextCompat;
-import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
+import java.util.Locale;
 
 public class DetailActivity extends AppCompatActivity {
 
@@ -45,6 +48,12 @@ public class DetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         // Houni norbtou el classe Java bel fichier XML mte3 el fiche
         setContentView(R.layout.activity_detail);
+
+        // Houni nfa3lou bouton Retour fel barre d'action
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setTitle(R.string.titre_fiche_detail);
+        }
 
         // Houni njibou les composants men el layout XML
         tvRang = findViewById(R.id.tvRang);
@@ -142,5 +151,24 @@ public class DetailActivity extends AppCompatActivity {
                 Toast.makeText(this, "Adresse email indisponible", Toast.LENGTH_SHORT).show();
             }
         });
+
+        // 4. Clic 3la numéro téléphone : ycopi el num automatiquement fel presse-papiers
+        tvTelephone.setOnClickListener(v -> {
+            if (telephoneExpert != null && !telephoneExpert.isEmpty()) {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                ClipData clip = ClipData.newPlainText("Téléphone Expert", telephoneExpert);
+                if (clipboard != null) {
+                    clipboard.setPrimaryClip(clip);
+                    Toast.makeText(this, "Numéro copié : " + telephoneExpert, Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+
+    // Houni ki el utilisateur yenzel 3la flèche Retour fel barre d'action
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }
