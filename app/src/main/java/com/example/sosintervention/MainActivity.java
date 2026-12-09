@@ -1,6 +1,7 @@
 package com.example.sosintervention;
-
 import android.os.Bundle;
+import android.widget.CheckBox;
+import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -8,7 +9,19 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
+    // CheckBox bech nfiltriw les experts disponibles
+    private CheckBox checkDisponible;
+
+    // Lista bech naffichiw les experts
+    private ListView listeViewExperts;
+
+    // Liste feha les 12 experts
+    private ArrayList<Expert> listeExperts;
+
+    // Liste ta3 les experts ba3d l filtre
+    private ArrayList<Expert> listeAffichee;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +33,13 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        // Nrecuperiw el CheckBox mel interface
+        checkDisponible = findViewById(R.id.idcheckdisponible);
+        // Nrecuperiw el ListView mel interface
+        listeViewExperts = findViewById(R.id.idlisteexperts);
+        // N7adhrou liste feha les 12 experts
+        listeExperts = ExpertData.getExperts();
+        // Na3mlou copie mel liste originale bech nesta3mlouha fel filtre
+        listeAffichee = new ArrayList<>(listeExperts);
     }
 }
