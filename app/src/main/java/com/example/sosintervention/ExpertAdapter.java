@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class ExpertAdapter extends ArrayAdapter<Expert> {
 
@@ -77,7 +78,14 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             holder.txtNom.setTypeface(null, Typeface.BOLD);
             holder.txtSpecialite.setText(expert.getSpecialite());
 
-            // L'affichage mta3 tarif, disponibilite w styles conditionnels yji fi etapes 06..09
+            // 06 // tarif horaire b DT/h
+            double tarif = expert.getTarifHoraire();
+            String tarifFormate = (tarif == (long) tarif)
+                    ? String.format(Locale.getDefault(), "%d DT/h", (long) tarif)
+                    : String.format(Locale.getDefault(), "%.2f DT/h", tarif);
+            holder.txtTarif.setText(tarifFormate);
+
+
         }
 
         return convertView;
