@@ -2,6 +2,7 @@ package com.example.sosintervention;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
@@ -97,11 +98,15 @@ public class ExpertAdapter extends ArrayAdapter<Expert> {
             }
             holder.viewDisponibilite.setBackground(pastille);
 
-            //  fond conditionnel: gris clair ken indisponible et tarif > 50
+            // 08 & 09 - styles conditionnels + reinitialisation au recyclage de convertView
             if (!expert.isDisponible() && tarif > 50.0) {
                 convertView.setBackgroundColor(Color.parseColor("#E0E0E0"));
+                holder.txtTarif.setTextColor(Color.parseColor("#C62828"));
+                holder.txtTarif.setPaintFlags(holder.txtTarif.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             } else {
                 convertView.setBackgroundColor(Color.TRANSPARENT);
+                holder.txtTarif.setTextColor(Color.parseColor("#212121"));
+                holder.txtTarif.setPaintFlags(holder.txtTarif.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
             }
         }
 
